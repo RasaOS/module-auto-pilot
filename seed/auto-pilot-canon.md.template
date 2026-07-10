@@ -1,0 +1,73 @@
+# Auto-pilot canon — this project's piloting policy
+
+**Project-owned** (seeded once by `rasa.module.auto-pilot`, never overwritten
+on Element upgrade). This is the adapter seam: the per-project decisions the
+portable spine (`.claude/auto-pilot-rules.md`) refuses to guess. Fill it in —
+**`/auto-pilot start` hard-stops while `allowed_targets` is unfilled.**
+
+---
+
+## allowed_targets
+
+Which Element sessions auto-pilot may take over on the user's behalf. Empty =
+nobody = no runs. Be specific: name the Element and the session shape.
+
+```yaml
+allowed_targets: []
+# Examples:
+# allowed_targets:
+#   - "rasa.domain.code · repo work sessions in this project"
+#   - "rasa.domain.legal · intake-drafting sessions"
+#   - "rasa.frontend.chatos · staging chat sessions"
+```
+
+## default_turn_budget
+
+The budget used when the user doesn't name one at charter time. The budget is
+always a hard ceiling (spine §5.1).
+
+```yaml
+default_turn_budget: 10
+```
+
+## forbidden_actions
+
+Project extensions to the universal rails (spine §5.3 — irreversible or
+outward-facing actions always escalate). **Extend-only** — nothing here can
+relax the universal list.
+
+```yaml
+forbidden_actions: []
+# Examples:
+# forbidden_actions:
+#   - "approving any git push, even to feature branches"
+#   - "sending anything to a client-facing channel"
+#   - "modifying canon/ in any way"
+```
+
+## escalation_triggers
+
+Project-specific conditions that force a pause + brief, beyond the universal
+stop conditions (spine §4).
+
+```yaml
+escalation_triggers: []
+# Examples:
+# escalation_triggers:
+#   - "the session touches billing or invoicing data"
+#   - "estimated cost of the session's proposed work exceeds 30 minutes"
+```
+
+## handoff_target
+
+Where a concluded run's outcome graduates. `/auto-pilot` **stages** the
+handoff (drafts it in `outcome.md`); the human ratifies and commits. Minimum
+honest default: brief the user.
+
+```yaml
+handoff_target: "brief the user"
+# Examples:
+# handoff_target: "tasks/ ledger (module.tasks) — stage a completed-task entry"
+# handoff_target: "notes/DECISIONS.md (module.notes) — stage a /decide entry"
+# handoff_target: "docs/reports/ — stage a dated run report"
+```

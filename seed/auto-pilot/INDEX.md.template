@@ -1,0 +1,30 @@
+# Auto-pilot run registry
+
+**Project-owned** (seeded by `rasa.module.auto-pilot`; grows over the life of
+the project). One row per run — the current-state rollup of every run
+charter's frontmatter. The per-run folders under `sessions/` are the
+authoritative record; this index is the map. A row and its run README
+frontmatter must always agree (spine §2).
+
+Statuses: `chartered → active ⇄ paused → concluded → archived`.
+Conclusion reasons: `objective-met` · `budget-exhausted` · `escalated` ·
+`aborted`.
+
+| Id | Run | Target | Status | Turns | Outcome |
+|----|-----|--------|--------|-------|---------|
+
+*(No runs yet — `/auto-pilot start` adds the first row.)*
+
+## Layout
+
+```
+auto-pilot/
+  INDEX.md                    # this registry
+  sessions/                   # one folder per run — the audit trail
+    AP-NNN-<slug>/
+      README.md               # charter + live status
+      transcript.md           # every exchange, verbatim, append-only
+      progress.md             # per-turn assessments, append-only
+      outcome.md              # terminal report + staged handoff
+    _archive/                 # archived runs (never deleted)
+```
