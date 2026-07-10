@@ -5,7 +5,7 @@
 **Kind:** `module` (canon Spec §6)
 **Contract:** Element Contract v1.3.0
 **Version:** 0.1.0 (full working module — spine + seam + skill + session template)
-**Status:** Built locally; not yet pushed. Target: `RasaOS/module-auto-pilot`.
+**Status:** Live — pushed to [RasaOS/module-auto-pilot](https://github.com/RasaOS/module-auto-pilot) (public), `main` + tag `v0.1.0` (2026-07-10).
 
 ## What this is
 

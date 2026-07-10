@@ -66,4 +66,5 @@ precedent).
   (scheduled runs), `module.research` (investigation-shaped runs). None
   hardened into `requires.elements[]`.
 - `bin/check-manifest` GREEN; `bin/init` smoke-tested into a scratch target.
-- Built locally; not yet pushed. Target repo: `RasaOS/module-auto-pilot`.
+- Pushed 2026-07-10 to `RasaOS/module-auto-pilot` (public): `main` + tag
+  `v0.1.0` (release commit `7f3d9da`).
